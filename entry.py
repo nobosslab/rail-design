@@ -775,5 +775,10 @@ def topology(city, init, seed, steps, profile):
 if __name__ == "__main__":
     with open(sys.argv[1]) as inp:
         answer = design(json.load(inp))
+    # Discard sub-millimetre variation between numerical libraries when
+    # reporting new junctions. Keep each original stop exactly as supplied.
+    nodes = answer["nodes"]
+    for i in range(len(answer["peaks"]), len(nodes)):
+        nodes[i] = [round(coord, 7) or 0.0 for coord in nodes[i]]
     with open(sys.argv[2], "w") as out:
         json.dump(answer, out)

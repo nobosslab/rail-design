@@ -16,7 +16,17 @@ With Python 3.12 and the packages pinned in the [practice kit](https://github.co
 
 ## Checking the saving
 
-Our networks total 1,839.0 km. To repeat the comparison, replace the body of `topology` with `return (0, init)` in a separate copy. Run the same scorer. This keeps the initial networks and all later steps, including the bends and branches. Add the five `grown.length_km` values from the score file. The practice score averages the five city percentages, giving each city equal weight.
+We reran the design with one step removed at a time. Every variant passed all five cities. The score is the mean of the five city percentages. Lower is better.
+
+| Version | Total km | Extra km | Score |
+| --- | ---: | ---: | ---: |
+| Complete | 1,839.0 | 0.0 | 52.5 |
+| Keep links straight when choosing bends | 1,857.0 | 18.0 | 52.9 |
+| Keep lines separate at narrow forks | 1,861.2 | 22.2 | 53.2 |
+| Skip the final shortening step | 1,868.6 | 29.6 | 53.2 |
+| Keep the initial loops and shortcuts | 2,067.5 | 228.5 | 60.4 |
+
+To repeat the last comparison, replace the body of `topology` with `return (0, init)` in a separate copy. Run the same scorer. This keeps all later steps, including the bends and branches. Add the five `grown.length_km` values from the score file.
 
 ## Design choices
 
